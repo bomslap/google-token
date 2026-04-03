@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <section>
+
+        </section>
+        <section>
+            <form action="http://localhost:3000" method="post" enctype="application/json">
+                <div>
+                    <label>clientId</label>
+                    <input type="text" name="clientId" />
+                </div>
+                <div>
+                    <label>clientSecret</label>
+                    <input type="text" name="clientSecret" />
+                </div>
+                <div>
+                    <label>scope</label>
+                    <ul>
+                        <li>
+                            <input type="checkbox" name="scope" value="https://www.googleapis.com/auth/drive" />
+                            <label>Google Drive</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" name="scope" value="https://mail.google.com/" />
+                            <label>Gmail</label>
+                        </li>
+                    </ul>
+                </div>
+                <button>submit</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
