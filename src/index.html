@@ -1,41 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-</head>
-<body>
+  </head>
+  <body>
     <main>
-        <section>
-
-        </section>
-        <section>
-            <form action="http://localhost:3000" method="post" enctype="application/json">
-                <div>
-                    <label>clientId</label>
-                    <input type="text" name="clientId" />
-                </div>
-                <div>
-                    <label>clientSecret</label>
-                    <input type="text" name="clientSecret" />
-                </div>
-                <div>
-                    <label>scope</label>
-                    <ul>
-                        <li>
-                            <input type="checkbox" name="scope" value="https://www.googleapis.com/auth/drive" />
-                            <label>Google Drive</label>
-                        </li>
-                        <li>
-                            <input type="checkbox" name="scope" value="https://mail.google.com/" />
-                            <label>Gmail</label>
-                        </li>
-                    </ul>
-                </div>
-                <button>submit</button>
-            </form>
-        </section>
+      <section>
+        <article>
+					<h2>Create clientId, clientSecret for Web application</h2>
+          <ol>
+            <li>
+              Go to Google Cloud Console
+              <ul>
+                <li>
+                  Open:
+                  <a href="https://console.cloud.google.com/">Google Cloud Console</a>
+                </li>
+                <li>Sign in with your Google account.</li>
+              </ul>
+            </li>
+						<li>
+							Create a new project or select project
+						</li>
+						<li>
+							Enable the required API
+							<ul>
+								<li>In the left menu, go to APIs & Services → Library.</li>
+								<li>Search for the API you want (e.g., Google Drive API, Gmail API, Google OAuth API).</li>
+								<li>Click the API and press Enable.</li>
+							</ul>
+						</li>
+						<li>
+							Configure OAuth consent screen
+							<ul>
+								<li>Go to APIs & Services → OAuth consent screen.</li>
+								<li>Choose External</li>
+								<li>Click Save and Continue until finished.</li>
+								<li>Go to Audience and publishing app</li>
+							</ul>
+						</li>
+						<li>
+							Create OAuth credentials
+							<ul>
+								<li>Go to APIs & Services → Credentials.</li>
+								<li>Click Create Credentials.</li>
+								<li>Select OAuth client ID.</li>
+							</ul>
+						</li>
+						<li>
+							Set up application
+							<ul>
+								<li>Choose your app type: Web application</li>
+								<li>Add Authorized redirect URIs http://localhost:3000/callback</li>
+							</ul>
+						</li>
+						<li>
+							Click create to get clientId and clientSecret
+						</li>
+						<li>
+							Then enter your clientId, clientSecret to this form and select scope.
+						</li>
+          </ol>
+        </article>
+      </section>
+      <section>
+        <form
+          action="http://localhost:3000"
+          method="post"
+          enctype="application/json"
+        >
+          <div>
+            <label>clientId</label>
+            <input type="text" name="clientId" />
+          </div>
+          <div>
+            <label>clientSecret</label>
+            <input type="text" name="clientSecret" />
+          </div>
+          <div>
+            <label>scope</label>
+            <ul>
+              <li>
+                <input
+                  type="checkbox"
+                  name="scope"
+                  value="https://www.googleapis.com/auth/drive"
+                />
+                <label>Google Drive</label>
+              </li>
+              <li>
+                <input
+                  type="checkbox"
+                  name="scope"
+                  value="https://mail.google.com/"
+                />
+                <label>Gmail</label>
+              </li>
+            </ul>
+          </div>
+          <button>submit</button>
+        </form>
+      </section>
     </main>
-</body>
+  </body>
 </html>

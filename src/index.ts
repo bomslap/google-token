@@ -18,13 +18,34 @@ const app = new Elysia()
         prompt: "consent",
       });
 
-      redirect(url);
+      return redirect(url);
     },
     {
       body: t.Object({
         clientId: t.String(),
         clientSecret: t.String(),
         scope: t.Union([t.Array(t.String()), t.String()]),
+      }),
+    },
+  )
+  .get("/callback", () => Bun.file(import.meta.dirname + "/callback.html"))
+  .post(
+    "/token",
+    async ({ body: { clientId, clientSecret, code } }) => {
+      const oauth2 = new google.auth.OAuth2(
+        clientId,
+        clientSecret,
+        "http://localhost:3000/callback",
+      );
+
+      const tokens = await oauth2.getToken(code);
+      return tokens;
+    },
+    {
+      body: t.Object({
+        clientId: t.String(),
+        clientSecret: t.String(),
+        code: t.String(),
       }),
     },
   )

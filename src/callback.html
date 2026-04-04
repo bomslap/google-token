@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <section>
+            <article>
+                <h2>Get token from code</h2>
+                <ol>
+                    <li>
+                        Repeat clientId and clientSecret again
+                    </li>
+                </ol>
+            </article>
+        </section>
+        <section>
+            <form action="http://localhost:3000/token" method="post" enctype="application/json">
+                <div>
+                    <label>clientId</label>
+                    <input type="text" name="clientId" />
+                </div>
+                <div>
+                    <label>clientSecret</label>
+                    <input type="text" name="clientSecret" />
+                </div>
+                <div>
+                    <label>code</label>
+                    <input type="text" name="code" readonly />
+                </div>
+                <button>submit</button>
+            </form>
+        </section>
+    </main>
+    <script>
+        const query = new URLSearchParams(window.location.search);
+        const code = query.get("code");
+
+        document.querySelector("[name=\"code\"]").value = code;
+    </script>
+</body>
+</html>
